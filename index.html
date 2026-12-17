@@ -2784,49 +2784,7 @@ function placeFinish(){
   $("plGo").onclick=()=>stageMap(level);
   $("plHome").onclick=()=>home();
 }
-(function(){
-  // 新用户：选完方向、还没测过、也还没通关任何一关时，打开首页先出现小测入口。
-  const _homePlace=home;
-  home=function(){
-    _homePlace();
-    try{
-      if(typeof CUR==="undefined"||!CUR)return;
-      if((typeof getTrack==="function"?getTrack():null)==null)return;
-      if(getTrack()==="general")return;
-      if(ld("frs_placed",null)!==null)return;
-      const sg=ld("frs_st",{});
-      if(Object.keys(sg).some(k=>sg[k]&&sg[k].p))return;
-      placeIntro(false);
-    }catch(e){}
-  };
-  // 词汇菜单里也可以随时重测。
-  const _vocabMenuPlace=vocabMenu;
-  vocabMenu=function(){
-    _vocabMenuPlace();
-    try{
-      const el=$("home");if(!el||el.querySelector("[data-place-vocab]"))return;
-      const b=document.createElement("button");
-      b.className="lv";b.setAttribute("data-place-vocab","1");
-      b.innerHTML='<div><b>📝</b>入学小测</div><span>10 道题，测测你的起点</span>';
-      b.onclick=()=>placeIntro(true);
-      el.appendChild(b);
-    }catch(e){}
-  };
-  // “我的”页底部加一个重测入口。
-  const _mePlace=me;
-  me=function(){
-    _mePlace();
-    try{
-      const el=$("home");if(!el||el.querySelector("[data-place-me]"))return;
-      const b=document.createElement("button");
-      b.className="btn alt";b.setAttribute("data-place-me","1");
-      b.style.cssText="margin-top:14px";
-      b.textContent="📝 重新做入学小测";
-      b.onclick=()=>placeIntro(true);
-      el.appendChild(b);
-    }catch(e){}
-  };
-})();
+/* 入学小测入口已按 Andrea 要求移除（2026-12-17） */
 
 </script>
 <script>
