@@ -1903,6 +1903,12 @@ function next(){
  const phase=S.stage?(x.pass===1?"① 选择阶段":"② 混合练习"):(x.t==="m"?"① 选择阶段":"② 填空阶段");
  const qtag=x.pass===1?"选择题":x.pass===2?"拼写题":x.pass===3?"句子题":(x.t==="m"?"选择题":"填空题");
  let qhtml=`<div class="q">${ask}</div>`;
+ {const hints=[];const fLow=pf(w).toLowerCase();
+  if(/\bvous\b|\bvotre\b|\bvos\b/.test(fLow))hints.push('<b style="color:#b3541e">vous = 您</b>（正式 / 对长辈）');
+  if(/\bte\b|\btu\b|\bton\b|\bta\b/.test(fLow))hints.push('<b style="color:#1e6fb3">te / tu = 你</b>（熟人之间）');
+  if(w.z.includes('（男）'))hints.push('<b style="color:#1e6fb3">男生这样说</b>');
+  if(w.z.includes('（女）'))hints.push('<b style="color:#c2185b">女生这样说</b>（词尾多一个 e）');
+  if(hints.length)qhtml+='<p style="background:#fff8e1;border:1px solid #f0d48a;border-radius:8px;padding:6px 10px;margin:6px 0;font-size:15px">👉 分清楚：'+hints.join(' · ')+'</p>';}
  if(x.t==="s")qhtml=`<div class="q">${esc(x.sen.f.replace("___","______"))} <button type="button" class="spk" id="senSay" title="听整句">🔊</button></div><p class="sub">这句话的意思是：${esc(x.sen.z)}</p>`;
  $("play").innerHTML=`<button class="btn alt" id="exitVocab" style="margin:0 0 10px">← 返回词汇${S.stage?"关卡地图":"菜单"}</button><div class="bar"><span>${S.k[0]==="_"?"混合":S.k} · ${phase} · 第 ${S.i+1}/${n} 题</span><span>答对 ${S.ok}</span>${S.stage?'<span class="hearts-pill" id="playHearts"></span>':""}</div><div class="track"><div class="fill" style="width:${S.i/n*100}%"></div></div>
  <div class="card">${(typeof getTrack==="function"&&getTrack()==="spiritual")?"":`<span class="tag">${w.lv}</span>`}<span class="tag">${qtag}</span>${x.dir==="z2f"?`<span class="tag">${POS[w.p]}</span>`:tags(w)}<button type="button" class="fav-btn" id="favWord">☆ 收藏</button>${qhtml}${body}<div id="fb"></div></div>`;
