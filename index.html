@@ -80,7 +80,6 @@ const RAW=`神|Dieu|n
 主耶稣基督|(le) Seigneur Jésus-Christ|n
 全能神|Dieu Tout-Puissant|n
 全能者|le Tout-Puissant|n
-全能的神|(le) Dieu tout-puissant|p
 实际神|(le) Dieu concret|p
 圣灵|le Saint-Esprit|n
 那灵|l’Esprit|n
@@ -200,7 +199,7 @@ const RAW=`神|Dieu|n
 洁净|purification|n
 背叛（神、真理等）|trahir|v
 敬畏|craindre|v
-交通|échange|n
+交通|échanger|v
 势力|force|n
 黑暗势力|forces des ténèbres|p
 理智|raison|n
@@ -232,7 +231,6 @@ const RAW=`神|Dieu|n
 活出|vivre / manifester|v
 实行|pratiquer / mettre en pratique|v
 显明（败坏或人被显明等）|révéler|v
-显明（败坏或人被显明等）|révélation|n
 揭露|exposer|v
 揭示（奥秘等）|dévoiler|v
 启示|révéler|v
@@ -1757,8 +1755,8 @@ RIB|le RIB|n|A1|caf2
 这段话对我很有帮助|ce passage m'a beaucoup aidé|i|A1|intro3
 我很受感动（男）|je suis très touché|i|A1|intro3
 我很受感动（女）|je suis très touchée|i|A1|intro3
-感谢你的交通|merci pour ton partage|i|A1|intro3
-你的交通帮助了我|ton partage m'a beaucoup aidé|i|A1|intro3
+感谢你的交通|merci d'avoir échangé avec nous|i|A1|intro3
+你的交通帮助了我|échanger avec toi m'a beaucoup aidé|i|A1|intro3
 我们交换电话吧|échangeons nos numéros de téléphone|i|A1|intro3
 你的电话号码是多少|quel est ton numéro de téléphone ?|i|A1|intro3
 这是我的号码|voici mon numéro|i|A1|intro3
@@ -1876,7 +1874,7 @@ const ld=(k,d)=>{try{const v=localStorage.getItem(PX+k);return v?JSON.parse(v):d
 const sv=(k,v)=>{try{localStorage.setItem(PX+k,JSON.stringify(v))}catch(e){}};
 W.forEach(w=>w.lv=w.lv2||lvl(w));
 const TRACK_SPIRITUAL_NEW=new Set(["信仰|la foi", "教会|une église", "圣经|la Bible", "祷告|la prière", "话语|la parole", "祷告（动词）|prier", "神爱我们|Dieu nous aime", "主与你同在|le Seigneur est avec toi"]);
-const TRACK_BOTH_ORIG=new Set(["经营|gérer", "经营|gestion", "征服|conquérir", "征服|conquête", "性情|tempérament", "本性|nature", "威严|majestueux", "威严|majesté", "公义的|juste", "公义|justice", "审判|juger", "审判|jugement", "拯救|sauver", "惩罚|punir", "惩罚|punition", "管教|discipliner", "管教|discipline", "熬炼|épurer", "试炼|éprouver", "试炼|épreuve", "试探|tentation", "修理/对付|émonder", "成全|perfectionner", "成全|rendre parfait", "作成|rendre complet", "过犯|transgression", "过犯|transgresser", "权柄|autorité", "进入|entrer (dans)", "进入|entrée (dans)", "开启|éclairer", "开启|éclairage", "光照|illuminer", "光照|illumination", "异象|vision", "归宿|destination", "败坏|corrompre", "败坏的|corrompu", "败坏|corruption", "观念|notion", "洁净|purifier", "洁净|purification", "敬畏|craindre", "交通|échange", "势力|force", "理智|raison", "理性的|rationnel", "正常|normal", "相合|compatible", "相合|compatibilité", "发表|exprimer", "发表|expression", "保守|protéger", "保守|protection", "诚实的|honnête", "诚实|honnêteté", "使命|mission", "实质|essence", "本质|substance", "负担|fardeau", "怜悯|miséricorde", "破碎|briser", "厌弃|détester et abandonner", "活出|vivre", "实行|pratiquer", "显明（败坏或人被显明等）|révéler", "显明（败坏或人被显明等）|révélation", "揭露|exposer", "揭示（奥秘等）|dévoiler", "启示|révéler", "启示|révélation", "结局|l’issue", "理性|rationalité", "正常人性|humanité normale", "正常理智|raison normale", "素质|calibre", "发声|déclaration", "烈怒|le courroux", "烈怒的|courroucé", "怒气|colère", "震怒|fureur", "恩赐|don", "顺服|se soumettre", "顺服|soumission", "顺服的|soumis", "主宰|souveraineté", "主宰者|le Souverain", "打岔|interrompre", "打岔|interruption", "搅扰|perturber", "搅扰|perturbation", "鉴察|scruter", "鉴察|examen", "狂妄|arrogant", "狂妄|arrogance", "自大的|prétentieux", "自大|prétention", "自是的|présomptueux", "自是|présomption", "自高的|suffisant", "自高|suffisance", "标本|spécimen", "标杆|exemple", "模型|modèle", "恶行|acte malfaisant", "善行|bonne action", "消极|négatif", "老好人|personne complaisante", "处世哲学|philosophie des relations mondaines", "人生哲学|philosophie de vie", "规条|règlement", "道理|doctrine", "刚硬|intransigeant", "刚硬|intransigeance", "淘汰|éliminer", "开除|expulser", "清理|purger", "清理|purge", "情感|sentiment", "情感的|sentimental", "领受能力|capacité de compréhension", "错谬的|fallacieux", "错谬|fausseté", "偏谬的|déformé", "偏谬|déformation", "实行原则|principe de pratique", "野心欲望|ambition et désir", "正义感|sens de la justice", "省察|examiner", "反省|réfléchir à", "邪恶的|malveillant", "邪恶|malveillance", "邪恶的人|personne malveillante", "作恶的人|malfaiteur", "恶人|personne malfaisante", "察看|observer", "诡诈|fourbe", "诡诈|la fourberie", "迷惑|induire en erreur", "人格|intégrité", "性格|personnalité", "渺茫|chimérique", "合格（的）|qualifié", "纪念|commémorer", "出卖|vendre", "灾难|désastre", "抵触|résister", "抵触|résistance", "理想|aspiration", "谣言|rumeur infondée", "监督|superviser", "劝勉|exhorter", "劝勉|exhortation", "名利|la gloire et le gain", "患难|tribulation", "指导|diriger", "典章|statut", "配搭|coopérer", "配合|coopération", "撤换|renvoyer", "培养|cultiver", "忠心|dévouement", "见证|témoignage", "认可|reconnaître", "认可|la reconnaissance", "万物|toutes choses", "毁灭|détruire", "毁灭|destruction", "灭亡|périr", "作王|régner", "掌权|exercer le pouvoir", "属性|attribut", "应许|promesse", "宽容|indulgence", "包容|tolérance", "忍耐|patience", "彰显|manifester", "彰显|manifestation", "拣选|choisir", "愚昧|stupide", "愚昧|stupidité", "无知|ignorant", "无知|ignorance", "揣摩|méditer", "存心|intention", "认识|connaître", "认识|connaissance", "命运|destin", "隐藏|cacher", "卑微|humble", "降卑|s’humilier", "亲切的|aimable", "亲切|amabilité", "难测|insondable", "情形|état", "光景|condition", "悦纳|accepter", "悦纳|acceptation", "称许|approuver", "称许|approbation", "仇视|hostile", "仇视|hostilité", "仇恨|haïr", "仇恨|haine", "约束|restreindre", "辖制|contraindre", "脱去（败坏性情）|se débarrasser de", "弯曲|tortueux", "血气|impétueux", "得胜者|vainqueur", "付代价|payer un prix", "误解|malentendu", "祈求|supplier"]);
+const TRACK_BOTH_ORIG=new Set(["经营|gérer", "经营|gestion", "征服|conquérir", "征服|conquête", "性情|tempérament", "本性|nature", "威严|majestueux", "威严|majesté", "公义的|juste", "公义|justice", "审判|juger", "审判|jugement", "拯救|sauver", "惩罚|punir", "惩罚|punition", "管教|discipliner", "管教|discipline", "熬炼|épurer", "试炼|éprouver", "试炼|épreuve", "试探|tentation", "修理/对付|émonder", "成全|perfectionner", "成全|rendre parfait", "作成|rendre complet", "过犯|transgression", "过犯|transgresser", "权柄|autorité", "进入|entrer (dans)", "进入|entrée (dans)", "开启|éclairer", "开启|éclairage", "光照|illuminer", "光照|illumination", "异象|vision", "归宿|destination", "败坏|corrompre", "败坏的|corrompu", "败坏|corruption", "观念|notion", "洁净|purifier", "洁净|purification", "敬畏|craindre", "交通|échanger", "势力|force", "理智|raison", "理性的|rationnel", "正常|normal", "相合|compatible", "相合|compatibilité", "发表|exprimer", "发表|expression", "保守|protéger", "保守|protection", "诚实的|honnête", "诚实|honnêteté", "使命|mission", "实质|essence", "本质|substance", "负担|fardeau", "怜悯|miséricorde", "破碎|briser", "厌弃|détester et abandonner", "活出|vivre", "实行|pratiquer", "显明（败坏或人被显明等）|révéler", "显明（败坏或人被显明等）|révélation", "揭露|exposer", "揭示（奥秘等）|dévoiler", "启示|révéler", "启示|révélation", "结局|l’issue", "理性|rationalité", "正常人性|humanité normale", "正常理智|raison normale", "素质|calibre", "发声|déclaration", "烈怒|le courroux", "烈怒的|courroucé", "怒气|colère", "震怒|fureur", "恩赐|don", "顺服|se soumettre", "顺服|soumission", "顺服的|soumis", "主宰|souveraineté", "主宰者|le Souverain", "打岔|interrompre", "打岔|interruption", "搅扰|perturber", "搅扰|perturbation", "鉴察|scruter", "鉴察|examen", "狂妄|arrogant", "狂妄|arrogance", "自大的|prétentieux", "自大|prétention", "自是的|présomptueux", "自是|présomption", "自高的|suffisant", "自高|suffisance", "标本|spécimen", "标杆|exemple", "模型|modèle", "恶行|acte malfaisant", "善行|bonne action", "消极|négatif", "老好人|personne complaisante", "处世哲学|philosophie des relations mondaines", "人生哲学|philosophie de vie", "规条|règlement", "道理|doctrine", "刚硬|intransigeant", "刚硬|intransigeance", "淘汰|éliminer", "开除|expulser", "清理|purger", "清理|purge", "情感|sentiment", "情感的|sentimental", "领受能力|capacité de compréhension", "错谬的|fallacieux", "错谬|fausseté", "偏谬的|déformé", "偏谬|déformation", "实行原则|principe de pratique", "野心欲望|ambition et désir", "正义感|sens de la justice", "省察|examiner", "反省|réfléchir à", "邪恶的|malveillant", "邪恶|malveillance", "邪恶的人|personne malveillante", "作恶的人|malfaiteur", "恶人|personne malfaisante", "察看|observer", "诡诈|fourbe", "诡诈|la fourberie", "迷惑|induire en erreur", "人格|intégrité", "性格|personnalité", "渺茫|chimérique", "合格（的）|qualifié", "纪念|commémorer", "出卖|vendre", "灾难|désastre", "抵触|résister", "抵触|résistance", "理想|aspiration", "谣言|rumeur infondée", "监督|superviser", "劝勉|exhorter", "劝勉|exhortation", "名利|la gloire et le gain", "患难|tribulation", "指导|diriger", "典章|statut", "配搭|coopérer", "配合|coopération", "撤换|renvoyer", "培养|cultiver", "忠心|dévouement", "见证|témoignage", "认可|reconnaître", "认可|la reconnaissance", "万物|toutes choses", "毁灭|détruire", "毁灭|destruction", "灭亡|périr", "作王|régner", "掌权|exercer le pouvoir", "属性|attribut", "应许|promesse", "宽容|indulgence", "包容|tolérance", "忍耐|patience", "彰显|manifester", "彰显|manifestation", "拣选|choisir", "愚昧|stupide", "愚昧|stupidité", "无知|ignorant", "无知|ignorance", "揣摩|méditer", "存心|intention", "认识|connaître", "认识|connaissance", "命运|destin", "隐藏|cacher", "卑微|humble", "降卑|s’humilier", "亲切的|aimable", "亲切|amabilité", "难测|insondable", "情形|état", "光景|condition", "悦纳|accepter", "悦纳|acceptation", "称许|approuver", "称许|approbation", "仇视|hostile", "仇视|hostilité", "仇恨|haïr", "仇恨|haine", "约束|restreindre", "辖制|contraindre", "脱去（败坏性情）|se débarrasser de", "弯曲|tortueux", "血气|impétueux", "得胜者|vainqueur", "付代价|payer un prix", "误解|malentendu", "祈求|supplier"]);
 W.forEach(w=>{if(w.lv2){w.tr=(w.cat&&(w.cat.indexOf("intro")===0||w.cat.indexOf("jiexin")===0||/^s[1-8]a/.test(w.cat)))||TRACK_SPIRITUAL_NEW.has(w.id)?"s":(w.id==="相信|croire"?"b":"g")}else{w.tr=TRACK_BOTH_ORIG.has(w.id)?"b":"s"}});
 function TW(){let t=null;try{t=ld("frs_track",null)}catch(e){}if(t==="general")return W.filter(w=>w.tr==="g"||w.tr==="b");if(t==="spiritual")return W.filter(w=>w.tr==="s"||w.tr==="b");return W;}
 const LV=["A1","A2","B1","B2","C1","C2"];
@@ -3045,7 +3043,6 @@ const SEN=[
 {f:"___ est notre Sauveur.",z:"主耶稣基督是我们的救主。",a:"Le Seigneur Jésus-Christ",p:"n",lv:"A2",tr:"s",w:"主耶稣基督|(le) Seigneur Jésus-Christ"},
 {f:"___ peut tout faire.",z:"全能神无所不能。",a:"Dieu Tout-Puissant",p:"n",lv:"A2",tr:"s",w:"全能神|Dieu Tout-Puissant"},
 {f:"___ nous protège.",z:"全能者保护我们。",a:"Le Tout-Puissant",p:"n",lv:"A2",tr:"s",w:"全能者|le Tout-Puissant"},
-{f:"Nous adorons ___.",z:"我们敬拜全能的神。",a:"le Dieu tout-puissant",p:"p",lv:"A2",tr:"s",w:"全能的神|(le) Dieu tout-puissant"},
 {f:"___ parle aux hommes.",z:"实际神向人说话。",a:"Le Dieu concret",p:"p",lv:"A2",tr:"s",w:"实际神|(le) Dieu concret"},
 {f:"___ nous guide chaque jour.",z:"圣灵每天引导我们。",a:"Le Saint-Esprit",p:"n",lv:"A2",tr:"s",w:"圣灵|le Saint-Esprit"},
 {f:"___ habite dans notre cœur.",z:"那灵住在我们心里。",a:"L’Esprit",p:"n",lv:"A2",tr:"s",w:"那灵|l’Esprit"},
@@ -3189,7 +3186,6 @@ const SEN=[
 {f:"Nous devons ___ la vérité chaque jour.",z:"我们每天都要活出真理。",a:"vivre",p:"v",lv:"A2",tr:"s",w:"活出|vivre"},
 {f:"Il faut ___ la parole de Dieu.",z:"要实行神的话。",a:"pratiquer",p:"v",lv:"A2",tr:"s",w:"实行|pratiquer"},
 {f:"Dieu va ___ notre vraie nature.",z:"神会显明我们的真实本性。",a:"révéler",p:"v",lv:"A2",tr:"s",w:"显明（败坏或人被显明等）|révéler"},
-{f:"Cette ___ nous aide à nous connaître.",z:"这种显明帮助我们认识自己。",a:"révélation",p:"n",lv:"A2",tr:"s",w:"显明（败坏或人被显明等）|révélation"},
 {f:"La lumière va ___ le péché caché.",z:"光会揭露隐藏的罪。",a:"exposer",p:"v",lv:"A2",tr:"s",w:"揭露|exposer"},
 {f:"Dieu veut ___ ce mystère.",z:"神要揭示这个奥秘。",a:"dévoiler",p:"v",lv:"A2",tr:"s",w:"揭示（奥秘等）|dévoiler"},
 {f:"Dieu peut ___ ses secrets à ses serviteurs.",z:"神能向他的仆人启示他的奥秘。",a:"révéler",p:"v",lv:"A2",tr:"s",w:"启示|révéler"},
@@ -3448,7 +3444,7 @@ const SEN=[
 {f:"Le ___ demande beaucoup de patience.",z:"福音工作需要很多忍耐。",a:"travail d'évangélisation",p:"p",lv:"A2",tr:"s",w:"福音工作|travail d’évangélisation"},
 {f:"Le ___ prépare la réunion du soir.",z:"组长在准备晚上的聚会。",a:"chef d'équipe",p:"p",lv:"A2",tr:"s",w:"组长|chef d’équipe"},
 {f:"Nous lisons les ___ ensemble ce soir.",z:"今晚我们一起读三书。",a:"Trois Déclarations",p:"p",lv:"A2",tr:"s",w:"三书|Trois Déclarations"},
-{f:"Nous avons un ___ sur la vérité.",z:"我们交通真理。",a:"échange",p:"n",lv:"A2",tr:"s",w:"交通|échange"},
+{f:"Nous ___ sur la vérité.",z:"我们交通真理。",a:"échangeons",p:"v",lv:"A2",tr:"s",w:"交通|échanger"},
 
 {f:"Nous rendons ___ Dieu avec un cœur sincère.",z:"我们真心为神效力。",a:"service à",p:"w",lv:"B1",tr:"s",w:"效力|rendre service à"},
 {f:"Bonjour ! Je ___ Marie.",z:"你好！我叫玛丽。",a:"m’appelle",p:"v",lv:"A1",tr:"b",w:"我叫玛丽|je m’appelle Marie"},
@@ -4775,10 +4771,10 @@ const SEN=[
 {f:"___ , le matin.",z:"我每天早上读神话。",a:"Je lis les paroles de Dieu chaque jour",p:"i",lv:"A1",tr:"s",w:"我每天读神话|je lis les paroles de Dieu chaque jour"},
 {f:"___ , matin et soir.",z:"我每天祷告，早晚都祷告。",a:"Je prie chaque jour",p:"i",lv:"A1",tr:"s",w:"我每天祷告|je prie chaque jour"},
 {f:"___ , merci de l'avoir partagé.",z:"这段话对我很有帮助，谢谢你的分享。",a:"Ce passage m'a beaucoup aidé",p:"i",lv:"A1",tr:"s",w:"这段话对我很有帮助|ce passage m'a beaucoup aidé"},
-{f:"___ par ton partage.",z:"你的交通让我很受感动。",a:"Je suis très touché",p:"i",lv:"A1",tr:"s",w:"我很受感动（男）|je suis très touché"},
-{f:"___ par ton partage.",z:"你的交通让我很受感动。",a:"Je suis très touchée",p:"i",lv:"A1",tr:"s",w:"我很受感动（女）|je suis très touchée"},
-{f:"___ , c'était très bien.",z:"感谢你的交通，讲得很好。",a:"Merci pour ton partage",p:"i",lv:"A1",tr:"s",w:"感谢你的交通|merci pour ton partage"},
-{f:"___ , grâce à Dieu.",z:"你的交通帮助了我，感谢神。",a:"Ton partage m'a beaucoup aidé",p:"i",lv:"A1",tr:"s",w:"你的交通帮助了我|ton partage m'a beaucoup aidé"},
+{f:"___ par notre échange.",z:"你的交通让我很受感动。",a:"Je suis très touché",p:"i",lv:"A1",tr:"s",w:"我很受感动（男）|je suis très touché"},
+{f:"___ par notre échange.",z:"你的交通让我很受感动。",a:"Je suis très touchée",p:"i",lv:"A1",tr:"s",w:"我很受感动（女）|je suis très touchée"},
+{f:"___ , c'était très bien.",z:"感谢你的交通，讲得很好。",a:"Merci d'avoir échangé avec nous",p:"i",lv:"A1",tr:"s",w:"感谢你的交通|merci d'avoir échangé avec nous"},
+{f:"___ , grâce à Dieu.",z:"你的交通帮助了我，感谢神。",a:"Échanger avec toi m'a beaucoup aidé",p:"i",lv:"A1",tr:"s",w:"你的交通帮助了我|échanger avec toi m'a beaucoup aidé"},
 {f:"___ , d'accord ?",z:"我们交换电话吧，好吗？",a:"Échangeons nos numéros de téléphone",p:"i",lv:"A1",tr:"s",w:"我们交换电话吧|échangeons nos numéros de téléphone"},
 {f:"Pardon, ___",z:"请问，你的电话号码是多少？",a:"quel est ton numéro de téléphone ?",p:"i",lv:"A1",tr:"s",w:"你的电话号码是多少|quel est ton numéro de téléphone ?"},
 {f:"___ , appelle-moi quand tu veux.",z:"这是我的号码，随时给我打电话。",a:"Voici mon numéro",p:"i",lv:"A1",tr:"s",w:"这是我的号码|voici mon numéro"},
@@ -5269,7 +5265,7 @@ const SCENE_RULES=[
  ["s2",/审判|性情|刚硬|邪恶|诡诈|野心|名利|血气|弯曲|情感|错谬|偏谬|老好人|处世哲学|人生哲学|愚昧|无知|消极|迷惑|打岔|搅扰|出卖|仇恨|仇视|约束|辖制|亵渎|羞辱|恶行|恶人|恶者|作恶|厌弃|不可侵犯|与神较量|误解|渺茫|理想|正义感|势力|刑罚|惩罚|征服|败坏|本性|悖逆|背叛|抵挡|抵触|狂妄|自大|自是|自高|观念|撒但|敌基督|假基督|恶魔|黑暗|罪|过犯|触犯|得罪|淘汰|清理|剪除|开除|显明|揭露|揭示|公义|烈怒|愤怒|震怒|威严|忌邪|咒诅|灾祸|祸/],
  ["s1",/人子|道成肉身|肉身|隐秘|降临|显现|基督|实际神|正常人性|卑微|隐藏|奥秘.*肉身|第二次|再来|回来|迎接|贼|闪电|云彩|驾云|预言|应验|征兆|灾难|大灾难/],
  ["s3",/经营|神的（原有）性情|神的所是|神的所有|神的神性|神的本体|神的身份|神的地位|神的实际|神的职分|神的形象|人的样式|属性|本质|实质|怜悯|宽容|包容|忍耐|慈爱|圣洁|信实|全能|荣光|大能|彰显|悦纳|称许|恩赐|权柄|主宰|智慧|能力|天使长|天父|父神|圣灵|那灵|神的灵|拯救|救恩|救主|蒙拯救|预定|拣选|分别为圣|尊神为大|地位之福|亲切|难测|计划|三步|时代|律法|恩典时代|国度时代|耶和华|弥赛亚|救赎|赎罪|十字架|神名|新名|全能神|独一真神|造物主|起初|末了|首先|末后|六千年|创世|创造/],
- ["s4",/声音|认识|通灵|揣摩|领受|开启|光照|异象|儆醒|寻求|渴慕|仰望|分辨|考察|听|羊|牧人|童女|新郎|叩门|开门|寻找|考察|分辨|认出|认识神|异象|开启|光照|领受|揣摩|通灵|儆醒|寻求|渴慕|仰望/],
+ ["s4",/启示|声音|认识|通灵|揣摩|领受|开启|光照|异象|儆醒|寻求|渴慕|仰望|分辨|考察|听|羊|牧人|童女|新郎|叩门|开门|寻找|考察|分辨|认出|认识神|异象|开启|光照|领受|揣摩|通灵|儆醒|寻求|渴慕|仰望/],
  ["s7",/教会|组长|监督|指导|劝勉|纪念|三书|不信派|外邦人|谣言|为神花费|认可|神家|选民|子民|会众|长老|牧师|祭司|使徒|各宗各派|基督教|天主教|犹太教|宗教|法利赛|牧养|浇灌|交通|聚会|事奉|效力|托付|配合|培养|撤换|负担|使命|扩展|福音|见证|传/],
  ["s8",/国度|末世|三层天|来世|今世|穹苍|患难|千年|归宿|结局|命运|被提|硫磺|无底深坑|地狱|阴间|沉沦|灭亡|毁灭|万劫不复|作王|掌权|应许|承受|大红龙|灵界|天地|宇宙|万物|果子|赏善罚恶|报应|审判台|新天新地|圣城|新耶路撒冷/],
  ["s5",/话语|神的话|真理|圣经|经文|字句|道理|规条|诫命|典章|发表|发声|生命|道路|活出|实行真理|字句道理|神话|话.*成就|成就|旨意|心意|摆布|鉴察|察看|权柄|主宰|智慧|能力|属性|本质|实质|怜悯|宽容|包容|忍耐|慈爱|圣洁|公义的|信实|全能|荣光|大能|彰显|悦纳|称许|恩赐|祝福|恩典|拯救|救恩|蒙拯救|祷告|祈求|敬拜|亲近神|信心|信仰|相信|信神|敬畏|爱神|跟随神|享受神|灵修|安静/]
@@ -5281,8 +5277,9 @@ const SCENE_RULES=[
   if(w.cat&&w.cat.indexOf("jiexin")===0){w.scat=w.cat;return;}
   if(w.cat&&/^s[1-8]a/.test(w.cat)){w.scat=w.cat.replace("a","");return;}
   if(w.tr!=="s"&&w.tr!=="b")return;
-  let scene="s5";
+  let scene=null;
   for(const [id,re] of SCENE_RULES){if(re.test(w.z)){scene=id;break;}}
+  if(!scene){w.scat=null;return;} // 通用词不塞进第5场（Andrea 2026-12-18）
   const idx=counts[scene]=(counts[scene]||0)+1;
   w.scat=scene+(Math.floor((idx-1)/50)+1);
  });
